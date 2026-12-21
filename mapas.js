@@ -1,5 +1,6 @@
 (function(){
-  console.log('MAPAS_JS_V7_LOADED', new Date().toISOString());
+  console.log('MAPAS_JS_LOADED', new Date().toISOString());
+if (typeof DADOS === 'undefined') { console.error('DADOS indefinido'); return; }
 
   const st=document.createElement('style');
   st.textContent='.leaflet-control-legend{background:#fff;padding:8px 10px;border-radius:3px;box-shadow:0 1px 5px rgba(0,0,0,0.4);font-size:11px;line-height:1.4;min-width:170px}'
