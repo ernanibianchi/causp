@@ -7,10 +7,19 @@
   function cor(v){if(v==null||v===0)return PALETA[0];for(let i=0;i<BREAKS.length;i++){if(v<=BREAKS[i])return PALETA[i+1];}return PALETA[PALETA.length-1];}
   function bboxOf(f){let mnx=1e9,mny=1e9,mxx=-1e9,mxy=-1e9;const walk=a=>{if(typeof a[0]==='number'){if(a[0]<mnx)mnx=a[0];if(a[1]<mny)mny=a[1];if(a[0]>mxx)mxx=a[0];if(a[1]>mxy)mxy=a[1];}else a.forEach(walk);};walk(f.geometry.coordinates);return L.latLngBounds([mny,mnx],[mxy,mxx]);}
   const map=L.map('map',{zoomControl:true}).setView([-14,-51],4);
-  const basemaps={
-    'Claro':L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OSM &copy; CartoDB',maxZoom:19}),
-    'Escuro':L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OSM &copy; CartoDB',maxZoom:19}),
-    'Satelite':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri',maxZoom:19})
+  const basemaps = {
+    'Claro': L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+      { attribution: 'Tiles &copy; Esri', maxZoom: 19, maxNativeZoom: 16 }
+    ),
+    'Escuro': L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+      { attribution: 'Tiles &copy; Esri', maxZoom: 19, maxNativeZoom: 16 }
+    ),
+    'Satelite': L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      { attribution: 'Tiles &copy; Esri', maxZoom: 19 }
+    )
   };
   basemaps['Claro'].addTo(map);
   L.control.scale({position:'bottomright',imperial:false}).addTo(map);
