@@ -100,20 +100,32 @@
       const fmt=n=>Math.round(n).toLocaleString('pt-BR');
       const mNome=(typeof METRICA_NOME!=='undefined'&&METRICA_NOME)?METRICA_NOME:'Valor';
       let h='<div class="leg-title">'+mNome+'</div>';
-      h+='<div class="leg-row"><span class="leg-swatch" style="background:'+PALETA[0]+'"></span><span class="leg-label">0</span></div>';
-
-      if(BREAKS!==null){
-        for(let i=0;i<BREAKS.length;i++){
-          const label=(i===0)?('1 – '+fmt(BREAKS[0])):(fmt(BREAKS[i-1])+' – '+fmt(BREAKS[i]));
-          h+='<div class="leg-row"><span class="leg-swatch" style="background:'+PALETA[i+1]+'"></span><span class="leg-label">'+label+'</span></div>';
+      const modoLeg = (typeof window.LEGENDA_MODO !== 'undefined') ? window.LEGENDA_MODO : 'faixas';
+      
+      if(modoLeg === 'discreto'){
+        // Modo discreto: valores únicos 0, 1, 2, 3...
+        h+='<div class="leg-row"><span class="leg-swatch" style="background:'+PALETA[0]+'"></span><span class="leg-label">0</span></div>';
+        for(let i=1;i<=8;i++){
+          h+='<div class="leg-row"><span class="leg-swatch" style="background:'+PALETA[i]+'"></span><span class="leg-label">'+i+'</span></div>';
         }
-        h+='<div class="leg-row"><span class="leg-swatch" style="background:'+PALETA[8]+'"></span><span class="leg-label">&gt; '+fmt(BREAKS[BREAKS.length-1])+'</span></div>';
+        if(MAXVAL>8){
+          h+='<div class="leg-row leg-max"><span class="leg-swatch" style="background:'+PALETA[9]+'"></span><span class="leg-label">≥ '+fmt(MAXVAL)+'</span></div>';
+        }
+      } else {
+        // Modo faixas (padrão): 1-2, 3-5, etc.
+        h+='<div class="leg-row"><span class="leg-swatch" style="background:'+PALETA[0]+'"></span><span class="leg-label">0</span></div>';
+        if(BREAKS!==null){
+          for(let i=0;i<BREAKS.length;i++){
+            const label=(i===0)?('1 – '+fmt(BREAKS[0])):(fmt(BREAKS[i-1])+' – '+fmt(BREAKS[i]));
+            h+='<div class="leg-row"><span class="leg-swatch" style="background:'+PALETA[i+1]+'"></span><span class="leg-label">'+label+'</span></div>';
+          }
+          h+='<div class="leg-row"><span class="leg-swatch" style="background:'+PALETA[8]+'"></span><span class="leg-label">&gt; '+fmt(BREAKS[BREAKS.length-1])+'</span></div>';
+        }
+        if(MAXVAL>0){
+          h+='<div class="leg-row leg-max"><span class="leg-swatch" style="background:'+PALETA[9]+'"></span><span class="leg-label">Máx: '+fmt(MAXVAL)+'</span></div>';
+        }
       }
-
-      if(MAXVAL>0){
-        h+='<div class="leg-row leg-max"><span class="leg-swatch" style="background:'+PALETA[9]+'"></span><span class="leg-label">Máx: '+fmt(MAXVAL)+'</span></div>';
-      }
-
+      
       d.innerHTML=h;
       L.DomEvent.disableClickPropagation(d);
       return d;
