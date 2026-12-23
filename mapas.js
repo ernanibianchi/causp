@@ -100,31 +100,51 @@
       const fmt=n=>Math.round(n).toLocaleString('pt-BR');
       const mNome=(typeof METRICA_NOME!=='undefined'&&METRICA_NOME)?METRICA_NOME:'Valor';
       let h='<div class="leg-title">'+mNome+'</div>';
-
-      const VALORES_DISTINTOS = [...new Set(POSITIVOS)].length;
-      const modoLeg = VALORES_DISTINTOS <= 9 ? 'discreto' : 'faixas';
       
-      if(modoLeg === 'discreto'){
-        // Modo discreto: valores únicos 0, 1, 2, 3...
-        h+='<div class="leg-row"><span class="leg-swatch" style="background:'+PALETA[0]+'"></span><span class="leg-label">0</span></div>';
-        for(let i=1;i<=8;i++){
-          h+='<div class="leg-row"><span class="leg-swatch" style="background:'+PALETA[i]+'"></span><span class="leg-label">'+i+'</span></div>';
-        }
-        if(MAXVAL>8){
-          h+='<div class="leg-row leg-max"><span class="leg-swatch" style="background:'+PALETA[9]+'"></span><span class="leg-label">≥ '+fmt(MAXVAL)+'</span></div>';
-        }
+      // Pega valores distintos ordenados
+      const VALORES_DISTINTOS = [...new Set(POSITIVOS)].sort((a,b) => a-b);
+      const numDistintos = VALORES_DISTINTOS.length;
+      
+      // Lógica proporcional: 9 categorias totais (cores 1-9)
+      // Se numDistintos <= 9: todos únicos
+      // Se numDistintos > 9: divide em únicos + faixas (cada faixa ~2 valores)
+      const numCategorias = 9;
+      let numUnicos, numFaixas;
+      
+      if(numDistintos <= numCategorias){
+        numUnicos = numDistintos;
+        numFaixas = 0;
       } else {
-        // Modo faixas (padrão): 1-2, 3-5, etc.
-        h+='<div class="leg-row"><span class="leg-swatch" style="background:'+PALETA[0]+'"></span><span class="leg-label">0</span></div>';
-        if(BREAKS!==null){
-          for(let i=0;i<BREAKS.length;i++){
-            const label=(i===0)?('1 – '+fmt(BREAKS[0])):(fmt(BREAKS[i-1])+' – '+fmt(BREAKS[i]));
-            h+='<div class="leg-row"><span class="leg-swatch" style="background:'+PALETA[i+1]+'"></span><span class="leg-label">'+label+'</span></div>';
+        numFaixas = numDistintos - numCategorias;
+        numUnicos = numCategorias - numFaixas;
+      }
+      
+      h+='<div class="leg-row"><span class="leg-swatch" style="background:'+PALETA[0]+'"></span><span class="leg-label">0</span></div>';
+      
+      // Valores únicos (primeiros N)
+      for(let i=0; i<numUnicos; i++){
+        h+='<div class="leg-row"><span class="leg-swatch" style="background:'+PALETA[i+1]+'"></span><span class="leg-label">'+fmt(VALORES_DISTINTOS[i])+'</span></div>';
+      }
+      
+      // Faixas (se houver)
+      if(numFaixas > 0){
+        const valoresRestantes = VALORES_DISTINTOS.slice(numUnicos);
+        const valoresPorFaixa = Math.ceil(valoresRestantes.length / numFaixas);
+        
+        for(let i=0; i<numFaixas; i++){
+          const inicioIdx = i * valoresPorFaixa;
+          const fimIdx = Math.min((i + 1) * valoresPorFaixa, valoresRestantes.length);
+          
+          if(inicioIdx >= valoresRestantes.length) break;
+          
+          const inicio = valoresRestantes[inicioIdx];
+          const fim = valoresRestantes[fimIdx - 1];
+          
+          if(inicio === fim){
+            h+='<div class="leg-row"><span class="leg-swatch" style="background:'+PALETA[numUnicos + i + 1]+'"></span><span class="leg-label">'+fmt(inicio)+'</span></div>';
+          } else {
+            h+='<div class="leg-row"><span class="leg-swatch" style="background:'+PALETA[numUnicos + i + 1]+'"></span><span class="leg-label">'+fmt(inicio)+' – '+fmt(fim)+'</span></div>';
           }
-          h+='<div class="leg-row"><span class="leg-swatch" style="background:'+PALETA[8]+'"></span><span class="leg-label">&gt; '+fmt(BREAKS[BREAKS.length-1])+'</span></div>';
-        }
-        if(MAXVAL>0){
-          h+='<div class="leg-row leg-max"><span class="leg-swatch" style="background:'+PALETA[9]+'"></span><span class="leg-label">Máx: '+fmt(MAXVAL)+'</span></div>';
         }
       }
       
