@@ -66,7 +66,12 @@
     bmInicial=window.name.substring(9);
   }
 
-  const map=L.map('map',{zoomControl:true}).setView([-14,-51],4);
+  const map=L.map('map',{
+      zoomControl:true,
+      zoomSnap:0.5,      // Permite zoom em múltiplos de 0.5 (5, 5.5, 6, 6.5...)
+      zoomDelta:0.5,     // Botões +/- mudam 0.5 de cada vez
+      wheelPxPerZoomLevel:120  // Scroll do mouse mais suave
+  }).setView([-14,-51],4);
   const basemaps={
     'Claro':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri',maxZoom:19,maxNativeZoom:16}),
     'Escuro':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri',maxZoom:19,maxNativeZoom:16}),
