@@ -1,6 +1,6 @@
 (function(){
   console.log('MAPAS_JS_LOADED', new Date().toISOString());
-if (typeof DADOS === 'undefined') { console.error('DADOS indefinido'); return; }
+  if (typeof DADOS === 'undefined') { console.error('DADOS indefinido'); return; }
 
   const st=document.createElement('style');
   st.textContent='.leaflet-control-legend{background:#fff;padding:8px 10px;border-radius:3px;box-shadow:0 1px 5px rgba(0,0,0,0.4);font-size:11px;line-height:1.4;min-width:170px}'
@@ -16,7 +16,9 @@ if (typeof DADOS === 'undefined') { console.error('DADOS indefinido'); return; }
   const POSITIVOS=DADOS.map(d=>d.v).filter(v=>v>0).sort((a,b)=>a-b);
   const MAXVAL=POSITIVOS.length?POSITIVOS[POSITIVOS.length-1]:0;
   const POS_SEM_MAX=POSITIVOS.filter(v=>v<MAXVAL);
-const PALETA = window.PALETA || ['#ffffff','#fff5eb','#fee6ce','#fdd0a2','#fdae6b','#fd8d3c','#e6550d','#a63603','#67000d','#3f0000'];
+  
+  // PALETA TURQUESA COMO PADRÃO (mantendo a opção de o DAX sobrescrever)
+  const PALETA = window.PALETA || ['#ffffff','#d4f5f1','#a8ebe5','#7de1d9','#52d7cd','#33b8ad','#269a90','#1d7c73','#155e56','#426660'];
 
   const BREAKS=(function(){
     const n=POS_SEM_MAX.length;
@@ -123,14 +125,14 @@ const PALETA = window.PALETA || ['#ffffff','#fff5eb','#fee6ce','#fdd0a2','#fdae6
   fetch(URL_MUN).then(r=>r.json()).then(geo=>{
     const filtrados=geo.features.filter(f=>VALS[f.properties.geocodigo_municipio]!==undefined);
     const munLayer=L.geoJSON({type:'FeatureCollection',features:filtrados},{
-    style:function(f){
+      style:function(f){
         return{
-            fillColor:cor(VALS[f.properties.geocodigo_municipio]),
-            color: window.MUN_BORDER_COLOR || '#ffffff', 
-            weight: window.MUN_BORDER_WEIGHT || 0.4,
-            fillOpacity:0.85
+            fillColor: cor(VALS[f.properties.geocodigo_municipio]),
+            color: window.MUN_BORDER_COLOR || '#333333', // Cinza quase preto como padrão
+            weight: window.MUN_BORDER_WEIGHT || 0.3,     // Borda bem fina
+            fillOpacity: 0.85
         };
-    }
+      }, // <--- A VÍRGULA QUE FALTAVA ESTÁ AQUI!
       onEachFeature:function(f,l){
         const p=f.properties;
         const v=VALS[p.geocodigo_municipio];
