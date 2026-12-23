@@ -3,12 +3,12 @@
   if (typeof DADOS === 'undefined') { console.error('DADOS indefinido'); return; }
 
   const st=document.createElement('style');
-  st.textContent='.leaflet-control-legend{background:#fff;padding:12px 16px;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,0.3);font-size:14px;line-height:1.5;min-width:220px}'
-    +'.leaflet-control-legend .leg-title{font-weight:bold;margin-bottom:8px;color:#222;font-size:15px;border-bottom:2px solid #426660;padding-bottom:4px}'
-    +'.leaflet-control-legend .leg-row{display:flex;align-items:center;gap:10px;margin:3px 0}'
-    +'.leaflet-control-legend .leg-swatch{display:inline-block;width:22px;height:16px;border:1px solid #999;flex-shrink:0;border-radius:2px}'
-    +'.leaflet-control-legend .leg-label{color:#222;font-size:13px}'
-    +'.leaflet-control-legend .leg-max{margin-top:8px;padding-top:8px;border-top:2px solid #ddd;font-weight:bold}';
+  st.textContent='.leaflet-control-legend{background:#fff;padding:16px 20px;border-radius:5px;box-shadow:0 2px 10px rgba(0,0,0,0.35);font-size:15px;line-height:1.6;min-width:280px}'
+    +'.leaflet-control-legend .leg-title{font-weight:bold;margin-bottom:10px;color:#222;font-size:17px;border-bottom:2px solid #426660;padding-bottom:6px}'
+    +'.leaflet-control-legend .leg-row{display:flex;align-items:center;gap:12px;margin:4px 0}'
+    +'.leaflet-control-legend .leg-swatch{display:inline-block;width:28px;height:20px;border:1px solid #999;flex-shrink:0;border-radius:2px}'
+    +'.leaflet-control-legend .leg-label{color:#222;font-size:15px}'
+    +'.leaflet-control-legend .leg-max{margin-top:10px;padding-top:10px;border-top:2px solid #ddd;font-weight:bold}';
   document.head.appendChild(st);
 
   const VALS={};
@@ -68,9 +68,9 @@
 
   const map=L.map('map',{
       zoomControl:true,
-      zoomSnap:0.5,      // Permite zoom em múltiplos de 0.5 (5, 5.5, 6, 6.5...)
-      zoomDelta:0.5,     // Botões +/- mudam 0.5 de cada vez
-      wheelPxPerZoomLevel:120  // Scroll do mouse mais suave
+      zoomSnap:0.25,           // Zoom em quartos (5, 5.25, 5.5, 5.75, 6...)
+      zoomDelta:0.25,          // Botões +/- mudam 0.25 de cada vez
+      wheelPxPerZoomLevel:180  // Scroll ainda mais suave e preciso
   }).setView([-14,-51],4);
   const basemaps={
     'Claro':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri',maxZoom:19,maxNativeZoom:16}),
