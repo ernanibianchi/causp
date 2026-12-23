@@ -123,9 +123,14 @@ const PALETA = window.PALETA || ['#ffffff','#fff5eb','#fee6ce','#fdd0a2','#fdae6
   fetch(URL_MUN).then(r=>r.json()).then(geo=>{
     const filtrados=geo.features.filter(f=>VALS[f.properties.geocodigo_municipio]!==undefined);
     const munLayer=L.geoJSON({type:'FeatureCollection',features:filtrados},{
-      style:function(f){
-        return{fillColor:cor(VALS[f.properties.geocodigo_municipio]),color:'#ffffff',weight:0.4,fillOpacity:0.85};
-      },
+    style:function(f){
+        return{
+            fillColor:cor(VALS[f.properties.geocodigo_municipio]),
+            color: window.MUN_BORDER_COLOR || '#ffffff', 
+            weight: window.MUN_BORDER_WEIGHT || 0.4,
+            fillOpacity:0.85
+        };
+    }
       onEachFeature:function(f,l){
         const p=f.properties;
         const v=VALS[p.geocodigo_municipio];
