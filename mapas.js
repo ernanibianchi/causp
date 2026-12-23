@@ -100,7 +100,9 @@
       const fmt=n=>Math.round(n).toLocaleString('pt-BR');
       const mNome=(typeof METRICA_NOME!=='undefined'&&METRICA_NOME)?METRICA_NOME:'Valor';
       let h='<div class="leg-title">'+mNome+'</div>';
-      const modoLeg = (typeof window.LEGENDA_MODO !== 'undefined') ? window.LEGENDA_MODO : 'faixas';
+
+      const VALORES_DISTINTOS = [...new Set(POSITIVOS)].length;
+      const modoLeg = VALORES_DISTINTOS <= 9 ? 'discreto' : 'faixas';
       
       if(modoLeg === 'discreto'){
         // Modo discreto: valores únicos 0, 1, 2, 3...
