@@ -16,7 +16,7 @@ if (typeof DADOS === 'undefined') { console.error('DADOS indefinido'); return; }
   const POSITIVOS=DADOS.map(d=>d.v).filter(v=>v>0).sort((a,b)=>a-b);
   const MAXVAL=POSITIVOS.length?POSITIVOS[POSITIVOS.length-1]:0;
   const POS_SEM_MAX=POSITIVOS.filter(v=>v<MAXVAL);
-  const PALETA=['#ffffff','#fff5eb','#fee6ce','#fdd0a2','#fdae6b','#fd8d3c','#e6550d','#a63603','#67000d','#3f0000'];
+const PALETA = window.PALETA || ['#ffffff','#fff5eb','#fee6ce','#fdd0a2','#fdae6b','#fd8d3c','#e6550d','#a63603','#67000d','#3f0000'];
 
   const BREAKS=(function(){
     const n=POS_SEM_MAX.length;
