@@ -3,12 +3,12 @@
   if (typeof DADOS === 'undefined') { console.error('DADOS indefinido'); return; }
 
   const st=document.createElement('style');
-  st.textContent='.leaflet-control-legend{background:#fff;padding:8px 10px;border-radius:3px;box-shadow:0 1px 5px rgba(0,0,0,0.4);font-size:11px;line-height:1.4;min-width:170px}'
-    +'.leaflet-control-legend .leg-title{font-weight:bold;margin-bottom:5px;color:#222;font-size:12px}'
-    +'.leaflet-control-legend .leg-row{display:flex;align-items:center;gap:6px;margin:1px 0}'
-    +'.leaflet-control-legend .leg-swatch{display:inline-block;width:14px;height:10px;border:1px solid #999;flex-shrink:0}'
-    +'.leaflet-control-legend .leg-label{color:#222}'
-    +'.leaflet-control-legend .leg-max{margin-top:5px;padding-top:5px;border-top:1px solid #ddd;font-weight:bold}';
+  st.textContent='.leaflet-control-legend{background:#fff;padding:12px 16px;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,0.3);font-size:14px;line-height:1.5;min-width:220px}'
+    +'.leaflet-control-legend .leg-title{font-weight:bold;margin-bottom:8px;color:#222;font-size:15px;border-bottom:2px solid #426660;padding-bottom:4px}'
+    +'.leaflet-control-legend .leg-row{display:flex;align-items:center;gap:10px;margin:3px 0}'
+    +'.leaflet-control-legend .leg-swatch{display:inline-block;width:22px;height:16px;border:1px solid #999;flex-shrink:0;border-radius:2px}'
+    +'.leaflet-control-legend .leg-label{color:#222;font-size:13px}'
+    +'.leaflet-control-legend .leg-max{margin-top:8px;padding-top:8px;border-top:2px solid #ddd;font-weight:bold}';
   document.head.appendChild(st);
 
   const VALS={};
